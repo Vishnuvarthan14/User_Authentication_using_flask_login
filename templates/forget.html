@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #68adf1;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.container {
+    width: 100%;
+    max-width: 400px;
+}
+
+.form {
+    background: white;
+    padding: 2rem;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    border: 1px solid #e2e8f0;
+}
+
+.form1, .form2 {
+    margin-bottom: 1.5rem;
+}
+
+.form2 {
+    border-top: 1px solid #e2e8f0;
+    padding-top: 1.5rem;
+}
+
+.input {
+    margin-bottom: 1rem;
+}
+
+.input input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    font-size: 14px;
+    background: white;
+}
+
+.input input:focus {
+    outline: none;
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.1);
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    background: #3b82f6;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #2563eb;
+}
+
+.data {
+    margin-top: 1rem;
+    background: white;
+    padding: 1rem;
+    border-radius: 6px;
+    text-align: center;
+    max-width: 400px;
+    width: 100%;
+}
+
+.data h3 {
+    color: #dc2626;
+    font-size: 14px;
+    font-weight: 500;
+}
+</style>
+<body>
+    <div class="container">
+        <div class="form">
+                <form class="form1" action="/forget" method="post">
+                    <div class="input">
+                        <input type="mail" name="user_mail" placeholder="Enter Your Mail-Id" required>
+                    </div>
+                    <button>Send OTP</button>
+                </form>
+
+                <form action="/validate" class="form2" method="post">
+                      <div class="input">
+                        <input type="password" name="user_OTP" placeholder="Enter Your OTP" required>
+                    </div>
+                    <button>Verify</button>
+                </form>
+        </div>
+    </div>
+    {% if data %}
+    <div class="data"><h3>{{data}}</h3></div>
+    {% endif %}
+</body>
+</html>

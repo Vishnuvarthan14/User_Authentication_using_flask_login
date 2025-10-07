@@ -1,0 +1,124 @@
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Document</title>
+    </head>
+    <style>
+    * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #68adf1;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    flex-direction: column;
+}
+
+.container {
+    width: 100%;
+    max-width: 400px;
+}
+
+.form {
+    background: white;
+    padding: 2rem;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    border: 1px solid #e2e8f0;
+}
+
+h1 {
+    text-align: center;
+    color: #1f2937;
+    margin-bottom: 1.5rem;
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+
+h5 {
+    text-align: center;
+    color: #6b7280;
+    margin: 1rem 0;
+    font-weight: 500;
+}
+
+.input {
+    margin-bottom: 1rem;
+}
+
+.input input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    font-size: 14px;
+    background: white;
+}
+
+.input input:focus {
+    outline: none;
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.1);
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    background: #3b82f6;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    margin-bottom: 0.5rem;
+}
+
+button:hover {
+    background: #2563eb;
+}
+
+.data {
+    text-align: center;
+    color: #dc2626;
+    font-size: 14px;
+    font-weight: 500;
+    margin-top: 1rem;
+}
+    </style>
+    <body>
+        <div class="container">
+            <div class="form">
+                <h1>Register</h1>
+                <form action="/register" method="post">
+                    <div class="input">
+                        <input type="text" name="user_name" placeholder="Enter Your Name" required>
+                    </div>
+                    <div class="input">
+                        <input type="email" name="user_mail" placeholder="Enter Your Mail ID" required  >
+                    </div>
+                    <div class="input">
+                        <input type="password" name="user_password" placeholder="Password" required>
+                    </div>
+                    <button>Register</button>
+                    <h5>or</h5>
+                </form>
+                <a href="{{url_for('login')}}"><button >Login</button></a>
+
+                    {% if data %}
+                    <div class="data"><h3>{{data}}</h3></div>
+                    {% endif %}
+            </div>
+        </div>
+        
+    </body>
+    </html> 
